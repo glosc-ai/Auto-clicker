@@ -10,34 +10,47 @@ import XCTest
 final class Auto_clickerUITests: XCTestCase {
 
     override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-
-        // In UI tests it is usually best to stop immediately when a failure occurs.
         continueAfterFailure = false
-
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
-    }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
-        let app = XCUIApplication()
+    func testScriptEditorFlow() throws {
+        let app = makeApp()
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
+        XCTAssertTrue(app.staticTexts["No Scripts"].waitForExistence(timeout: 2))
+
+        app.buttons["New Script"].tap()
+        XCTAssertTrue(app.staticTexts["Script 1"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["0 actions"].waitForExistence(timeout: 2))
+
+        let addActionButton = app.buttons["Add Action"]
+        XCTAssertTrue(addActionButton.waitForExistence(timeout: 2))
+        addActionButton.tap()
+
+        XCTAssertTrue(app.staticTexts["1 action"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Action 1"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Tap at 0.5, 0.5 then wait 0.5s"].waitForExistence(timeout: 2))
+
+        app.segmentedControls.buttons["Hold"].tap()
+        XCTAssertTrue(app.staticTexts["Duration (s)"].waitForExistence(timeout: 2))
+        XCTAssertFalse(app.staticTexts["End Point"].exists)
+
+        app.segmentedControls.buttons["Drag"].tap()
+        XCTAssertTrue(app.staticTexts["End Point"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Interval (s)"].waitForExistence(timeout: 2))
+    }
+
+    private func makeApp() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments.append("UI_TESTING_IN_MEMORY")
+        return app
     }
 
     @MainActor
     func testLaunchPerformance() throws {
-        // This measures how long it takes to launch your application.
         measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
+            makeApp().launch()
         }
     }
 }

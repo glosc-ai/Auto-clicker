@@ -11,10 +11,12 @@ import SwiftData
 @main
 struct Auto_clickerApp: App {
     var sharedModelContainer: ModelContainer = {
+        let isTesting = ProcessInfo.processInfo.arguments.contains("UI_TESTING_IN_MEMORY")
         let schema = Schema([
-            Item.self,
+            AutomationScript.self,
+            AutomationAction.self,
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: isTesting)
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])

@@ -13,8 +13,8 @@ Repository guidance for coding agents working in `/Users/xiaom/Code/APP/Auto-cli
 ## Important Paths
 
 - `Auto-clicker/Auto_clickerApp.swift`: app entry point and `ModelContainer` setup.
-- `Auto-clicker/ContentView.swift`: main SwiftUI screen and current CRUD flow.
-- `Auto-clicker/Item.swift`: SwiftData `@Model` entity.
+- `Auto-clicker/ContentView.swift`: main SwiftUI screen and current script/action editor flow.
+- `Auto-clicker/AutomationModels.swift`: SwiftData `@Model` entities for scripts and actions.
 - `Auto-clickerTests/Auto_clickerTests.swift`: unit tests using Swift Testing (`import Testing`).
 - `Auto-clickerUITests/Auto_clickerUITests.swift`: UI tests using XCTest.
 - `Auto-clickerUITests/Auto_clickerUITestsLaunchTests.swift`: launch-focused UI tests.
@@ -159,7 +159,7 @@ xcodebuild -project "Auto-clicker.xcodeproj" -scheme "Auto-clicker" -destination
 ## SwiftUI patterns
 
 - Keep side effects out of `body`.
-- Put mutations in helper methods, following `addItem()` and `deleteItems(offsets:)` in `ContentView.swift`.
+- Put mutations in helper methods, following `addScript()`, `deleteScripts(offsets:)`, and the action mutation helpers in `ContentView.swift`.
 - Use animation intentionally for user-visible collection changes.
 - Preserve previews where practical.
 
